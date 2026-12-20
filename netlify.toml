@@ -1,0 +1,7 @@
+# Netlify build for the static prototype (see docs/release.md).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

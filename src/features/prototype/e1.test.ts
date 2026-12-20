@@ -76,6 +76,23 @@ describe("E1 export", () => {
     expect(lines[2]).toContain('"Co znaczy ""adopcja""?"');
   });
 
+  it("keeps typed text that looks like a spreadsheet formula as plain text", () => {
+    const typed: E1Session = {
+      ...session,
+      participant: "=HYPERLINK(1)",
+      sets: [
+        {
+          ...session.sets[0],
+          picks: [{ code: "A3", position: 3, ms: 1000, question: "-1+2" }],
+        },
+      ],
+    };
+    const row = e1Csv(typed).split("\n")[1].split(",");
+    expect(row[0]).toBe("'=HYPERLINK(1)");
+    expect(row[13]).toBe("'-1+2");
+    expect(row[8]).toBe("1.0");
+  });
+
   it("splits text around a quote for highlighting", () => {
     expect(splitQuote("abc def ghi", "def")).toEqual(["abc ", "def", " ghi"]);
     expect(splitQuote("abc", "x")).toBeNull();

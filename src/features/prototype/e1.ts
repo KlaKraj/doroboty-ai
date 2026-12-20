@@ -111,8 +111,10 @@ export const E1_COLUMNS = [
 ] as const;
 
 function cell(value: string | number) {
-  const text = String(value);
-  return /[",\n;]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  let text = String(value);
+  // Spreadsheets run typed text that starts with these characters as a formula; keep it as text.
+  if (typeof value === "string" && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return /[",\n\r;]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 const seconds = (ms: number) => (ms / 1000).toFixed(1);
 

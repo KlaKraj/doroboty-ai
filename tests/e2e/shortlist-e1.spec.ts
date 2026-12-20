@@ -84,3 +84,25 @@ test("E1 session runs both list versions and exports the original CSV columns", 
   expect(csv[3]).toMatch(/^T01,,1,2,Build,lista z oznaczeniami,B3,Osoba 3,.*,2,0,1,/);
   expect(csv.join("\n")).not.toMatch(/continue|reject/);
 });
+
+test("E1 session asks before a reload discards it, but not on the setup screen", async ({
+  page,
+}) => {
+  await choose(page, "Prowadzący");
+  await page.getByRole("link", { name: "Sesja E1" }).click();
+  const dialogs: string[] = [];
+  page.on("dialog", (dialog) => {
+    dialogs.push(dialog.type());
+    void dialog.accept();
+  });
+  await page.getByLabel("Kod uczestnika (bez imienia i nazwiska)").fill("T02");
+  await page.reload();
+  expect(dialogs).toEqual([]);
+
+  await page.getByLabel("Kod uczestnika (bez imienia i nazwiska)").fill("T02");
+  await page.getByRole("button", { name: "Rozpocznij sesję" }).click();
+  await expect(page.getByText("Zestaw 1 z 2")).toBeVisible();
+  await page.reload();
+  expect(dialogs).toEqual(["beforeunload"]);
+  await expect(page.getByRole("button", { name: "Rozpocznij sesję" })).toBeVisible();
+});

@@ -24,6 +24,7 @@ import {
 } from "./e1";
 import { MatchScore } from "./match-score";
 import { EvidenceMark } from "./shortlist";
+import { downloadText } from "./settings";
 import { Notice } from "./shell";
 import { Field } from "./workspace";
 
@@ -33,6 +34,17 @@ export function E1SessionPage() {
   const [phase, setPhase] = useState<Phase>("setup");
   const [session, setSession] = useState<E1Session | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+
+  // The session lives only in this tab: ask before a reload or close discards it.
+  useEffect(() => {
+    if (phase === "setup") return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [phase]);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -434,14 +446,11 @@ function E1End({
   const csv = e1Csv(session);
   const [copied, setCopied] = useState(false);
   function download() {
-    const blob = new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `E1-sesja-${session.participant.replace(/[^\p{L}\p{N}_-]/gu, "_")}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(link.href);
+    downloadText(
+      `E1-sesja-${session.participant.replace(/[^\p{L}\p{N}_-]/gu, "_")}.csv`,
+      `\ufeff${csv}`,
+      "text/csv;charset=utf-8",
+    );
   }
   return (
     <section className="e1">
