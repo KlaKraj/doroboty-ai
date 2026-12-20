@@ -5,7 +5,7 @@ Audience: Klaudia and the AI Product Heroes course leads. Data is synthetic only
 ## Release a known version
 
 1. Before pushing, run `./scripts/verify` (or `npm run check`) locally; it must pass.
-2. Push the reviewed commit to the Netlify production branch (currently `feature/wybor-z-dowodami` of `KlaKraj/doroboty-ai`). Record its short SHA. Every push to that branch publishes automatically.
+2. Push the reviewed commit to the Netlify production branch (`main` of `KlaKraj/doroboty-ai`, project `doroboty-ai-6u7i`, URL `https://doroboty-ai-6u7i.netlify.app`). Record its short SHA. If no new deploy for that SHA appears in the Netlify versions list within a few minutes (this happened on 2026-12-20), open the current production deploy and start a deploy of the latest `main` from its **⋯** menu.
 3. Build settings live in `netlify.toml`: `npm run build`, publish directory `dist`, `NODE_VERSION = "24"` (matches `.nvmrc`). They override the dashboard fields. No environment variables or secrets are needed.
 4. No redirects are needed: routes use `HashRouter` (`/#/...`) and Vite `base: "./"`, so every route is served by `index.html`.
 5. In Netlify → Deploys, open the newest production deploy and confirm its commit SHA matches step 2 and its state is Published.
