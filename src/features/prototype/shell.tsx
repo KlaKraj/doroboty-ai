@@ -13,6 +13,7 @@ import {
   Building2,
   Settings,
   LayoutDashboard,
+  ClipboardList,
 } from "lucide-react";
 import { BrandMark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -86,7 +87,10 @@ export function Shell() {
     person?.role === "employer"
       ? employerNav
       : person?.role === "operator"
-        ? [["/app/case", "Materiały case study", FileText] as const]
+        ? ([
+            ["/app/case", "Materiały case study", FileText],
+            ["/app/badanie-e1", "Sesja E1", ClipboardList],
+          ] as const)
         : candidateNav;
   const content = (
     <>

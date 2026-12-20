@@ -1,0 +1,282 @@
+{
+  "sets": {
+    "Apply": {
+      "title": "Ogłoszenie: specjalista/ka ds. wdrożenia AI w procesie (Apply) · obszar: dokumenty operacyjne",
+      "task": "Zmiana jednego kroku pracy lokalnego zespołu oraz sprawdzenie, jak ludzie z niej korzystają.",
+      "req": "Własny wkład w podobne zadanie i możliwość omówienia decyzji.",
+      "note": "Pierwszy etap dotyczy jednego zespołu. Uzgodnienia między działami prowadzi właściciel procesu. Poufne materiały można zastąpić opisem.",
+      "crit": [
+        "Zmiana jednego kroku pracy zespołu",
+        "Sprawdzenie, jak ludzie korzystają ze zmiany",
+        "Własny wkład w podobne zadanie"
+      ],
+      "cands": [
+        {
+          "code": "A1",
+          "score": 78,
+          "answer": "Chodzi o projekt z obszaru: planowanie dostaw. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: opis zmiany procesu, użycia i rozmów z użytkownikami. Za zgodą zespołu mogę udostępnić fragment materiału. Nie wysyłam danych klientów.",
+          "crit": [
+            {
+              "s": "przyklad",
+              "q": "Odpowiadałem za przejście od prototypu do codziennej pracy."
+            },
+            {
+              "s": "przyklad",
+              "q": "Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje."
+            },
+            {
+              "s": "przyklad",
+              "q": "Odpowiadałem za przejście od prototypu do codziennej pracy."
+            }
+          ]
+        },
+        {
+          "code": "A2",
+          "score": 77,
+          "answer": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: katalog produktów. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: katalog produktów. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: opis zmiany procesu, użycia i rozmów z użytkownikami. Za zgodą zespołu mogę udostępnić fragment materiału. Nie wysyłam danych klientów.",
+          "crit": [
+            {
+              "s": "przyklad",
+              "q": "Odpowiadałem za przejście od prototypu do codziennej pracy."
+            },
+            {
+              "s": "przyklad",
+              "q": "Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje."
+            },
+            {
+              "s": "przyklad",
+              "q": "Odpowiadałem za przejście od prototypu do codziennej pracy."
+            }
+          ]
+        },
+        {
+          "code": "A3",
+          "score": 83,
+          "answer": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: obsługa zgłoszeń. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Wprowadziłem zmianę w pracy zespołu i sprawdzałem, jak ludzie z niej korzystają. Wybór modelu należał do inżyniera. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: opis zmiany procesu, użycia i rozmów z użytkownikami. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie.",
+          "crit": [
+            {
+              "s": "przyklad",
+              "q": "Wprowadziłem zmianę w pracy zespołu"
+            },
+            {
+              "s": "przyklad",
+              "q": "sprawdzałem, jak ludzie z niej korzystają."
+            },
+            {
+              "s": "przyklad",
+              "q": "Wprowadziłem zmianę w pracy zespołu"
+            }
+          ]
+        },
+        {
+          "code": "A4",
+          "score": 82,
+          "answer": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: dokumenty operacyjne. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Zrobiłem demonstrację rozwiązania na własnych danych. Nie zostało włączone do pracy zespołu.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: dokumenty operacyjne. Zrobiłem demonstrację rozwiązania na własnych danych. Nie zostało włączone do pracy zespołu. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: slajdy koncepcji i przykładowe prompty. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów.",
+          "crit": [
+            {
+              "s": "brak",
+              "q": "Nie zostało włączone do pracy zespołu."
+            },
+            {
+              "s": "brak",
+              "q": ""
+            },
+            {
+              "s": "deklaracja",
+              "q": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową"
+            }
+          ]
+        },
+        {
+          "code": "A5",
+          "score": 76,
+          "answer": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Pisałem instrukcje do prototypu. Decyzja o zmianie procesu i pomiar adopcji były po stronie managera. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: slajdy koncepcji i przykładowe prompty. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów.",
+          "crit": [
+            {
+              "s": "brak",
+              "q": "Decyzja o zmianie procesu i pomiar adopcji były po stronie managera."
+            },
+            {
+              "s": "brak",
+              "q": "Decyzja o zmianie procesu i pomiar adopcji były po stronie managera."
+            },
+            {
+              "s": "deklaracja",
+              "q": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI"
+            }
+          ]
+        },
+        {
+          "code": "A6",
+          "score": 77,
+          "answer": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Zrobiłem demonstrację rozwiązania na własnych danych. Nie zostało włączone do pracy zespołu. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: slajdy koncepcji i przykładowe prompty. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów.",
+          "crit": [
+            {
+              "s": "brak",
+              "q": "Nie zostało włączone do pracy zespołu."
+            },
+            {
+              "s": "brak",
+              "q": ""
+            },
+            {
+              "s": "deklaracja",
+              "q": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu"
+            }
+          ]
+        }
+      ]
+    },
+    "Build": {
+      "title": "Ogłoszenie: inżynier/ka komponentu AI (Build) · obszar: dokumenty operacyjne",
+      "task": "Przygotowanie własnego komponentu, sprawdzenie działania i omówienie utrzymania.",
+      "req": "Własny wkład w podobne zadanie i możliwość omówienia decyzji.",
+      "note": "Pierwszy etap dotyczy jednego zespołu. Uzgodnienia między działami prowadzi właściciel procesu. Poufne materiały można zastąpić opisem.",
+      "crit": [
+        "Własny komponent",
+        "Sprawdzenie działania (testy, porównanie wyników)",
+        "Utrzymanie rozwiązania"
+      ],
+      "cands": [
+        {
+          "code": "B1",
+          "score": 80,
+          "answer": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: obsługa zgłoszeń. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie.",
+          "crit": [
+            {
+              "s": "deklaracja",
+              "q": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu"
+            },
+            {
+              "s": "brak",
+              "q": ""
+            },
+            {
+              "s": "brak",
+              "q": "Nie miałem odpowiedzialności za utrzymanie."
+            }
+          ]
+        },
+        {
+          "code": "B2",
+          "score": 81,
+          "answer": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Prowadziłem demo dla użytkowników. Kod komponentu i testy powstały po stronie inżynierów. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie.",
+          "crit": [
+            {
+              "s": "deklaracja",
+              "q": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową"
+            },
+            {
+              "s": "brak",
+              "q": "Kod komponentu i testy powstały po stronie inżynierów."
+            },
+            {
+              "s": "brak",
+              "q": ""
+            }
+          ]
+        },
+        {
+          "code": "B3",
+          "score": 80,
+          "answer": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: obsługa zgłoszeń. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: fragment komponentu i wyniki testów. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie.",
+          "crit": [
+            {
+              "s": "przyklad",
+              "q": "Sam przygotowałem moduł wyszukiwania"
+            },
+            {
+              "s": "przyklad",
+              "q": "porównanie wyników na danych testowych"
+            },
+            {
+              "s": "brak",
+              "q": ""
+            }
+          ]
+        },
+        {
+          "code": "B4",
+          "score": 81,
+          "answer": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: kontrola dokumentacji. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: kontrola dokumentacji. Przygotowywałem prompty i prezentację; implementację usługi wykonał drugi zespół. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie.",
+          "crit": [
+            {
+              "s": "deklaracja",
+              "q": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową"
+            },
+            {
+              "s": "brak",
+              "q": "implementację usługi wykonał drugi zespół."
+            },
+            {
+              "s": "brak",
+              "q": ""
+            }
+          ]
+        },
+        {
+          "code": "B5",
+          "score": 82,
+          "answer": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: fragment komponentu i wyniki testów. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie.",
+          "crit": [
+            {
+              "s": "przyklad",
+              "q": "Sam przygotowałem moduł wyszukiwania"
+            },
+            {
+              "s": "przyklad",
+              "q": "porównanie wyników na danych testowych"
+            },
+            {
+              "s": "brak",
+              "q": ""
+            }
+          ]
+        },
+        {
+          "code": "B6",
+          "score": 77,
+          "answer": "Chodzi o projekt z obszaru: dokumenty operacyjne. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+          "profile": "Przykład mojej pracy dotyczy obszaru: dokumenty operacyjne. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+          "portfolio": "Materiały: fragment komponentu i wyniki testów. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie.",
+          "crit": [
+            {
+              "s": "przyklad",
+              "q": "Sam przygotowałem moduł wyszukiwania"
+            },
+            {
+              "s": "przyklad",
+              "q": "porównanie wyników na danych testowych"
+            },
+            {
+              "s": "brak",
+              "q": ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

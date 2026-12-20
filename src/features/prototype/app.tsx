@@ -18,6 +18,7 @@ import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
 import { ShortlistPage } from "./shortlist";
+import { E1SessionPage } from "./e1-session";
 function AppRoutes() {
   return (
     <Routes>
@@ -147,6 +148,14 @@ function AppRoutes() {
           element={
             <RequireRole role="operator">
               <CasePage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/badanie-e1"
+          element={
+            <RequireRole role="operator">
+              <E1SessionPage />
             </RequireRole>
           }
         />

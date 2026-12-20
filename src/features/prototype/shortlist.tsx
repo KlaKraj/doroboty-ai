@@ -32,7 +32,7 @@ function people(count: number) {
   return `${count} ${last >= 2 && last <= 4 && !teen ? "osoby" : "osób"}`;
 }
 
-function EvidenceMark({ status }: { status: EvidenceStatus }) {
+export function EvidenceMark({ status }: { status: EvidenceStatus }) {
   const Icon = statusIcons[status];
   return (
     <span className="evidence-mark" data-status={status}>
