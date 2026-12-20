@@ -22,6 +22,50 @@
     "exampleSummary": "Doświadczenie w produktach B2B i automatyzacji obsługi. Podczas rozmowy warto doprecyzować zakres samodzielnych decyzji."
   },
   {
+    "id": "candidate-julia",
+    "role": "candidate",
+    "name": "Julia Mazur",
+    "headline": "Product Manager · produkty cyfrowe",
+    "bio": "Prowadzę produkty cyfrowe i zespoły projektowe.",
+    "location": "Warszawa",
+    "cv": "Julia Mazur — Product Manager\nOd 2020 roku prowadzę produkty cyfrowe w software house.\nUmiejętności: discovery, badania z użytkownikami, automatyzacja z AI, praca z interesariuszami.",
+    "exampleScore": 91,
+    "exampleSummary": "Szerokie doświadczenie produktowe i zgodność słownictwa z ogłoszeniem. Warto dopytać o konkretny projekt i własne decyzje."
+  },
+  {
+    "id": "candidate-kamil",
+    "role": "candidate",
+    "name": "Kamil Dąbrowski",
+    "headline": "Product Owner · e-commerce",
+    "bio": "Rozwijam sklepy internetowe w oparciu o testy i rozmowy z klientami.",
+    "location": "Poznań",
+    "cv": "Kamil Dąbrowski — Product Owner e-commerce\n2021–2026: rozwój sklepu internetowego, badania koszyka i testy A/B.\nUmiejętności: discovery, analityka produktu, praca z zespołem developerskim.",
+    "exampleScore": 78,
+    "exampleSummary": "Doświadczenie w e-commerce i eksperymentach. Mniej styku z automatyzacją procesów operacyjnych."
+  },
+  {
+    "id": "candidate-ewa",
+    "role": "candidate",
+    "name": "Ewa Lis",
+    "headline": "Specjalistka ds. operacji i AI",
+    "bio": "Usprawniam obsługę klienta z pomocą modeli językowych.",
+    "location": "Gdańsk",
+    "cv": "Ewa Lis — specjalistka ds. operacji i AI\n2022–2026: obsługa klienta w firmie ubezpieczeniowej, automatyzacja reklamacji.\nUmiejętności: badania użytkowników, mapowanie procesów, prompty.",
+    "exampleScore": 86,
+    "exampleSummary": "Praktyka we wdrażaniu AI w obsłudze klienta. Warto sprawdzić doświadczenie w prowadzeniu produktu."
+  },
+  {
+    "id": "candidate-pawel",
+    "role": "candidate",
+    "name": "Paweł Kaczmarek",
+    "headline": "Analityk biznesowy",
+    "bio": "Przygotowuję analizy sprzedaży i raporty dla zarządu.",
+    "location": "Wrocław",
+    "cv": "Paweł Kaczmarek — analityk biznesowy\n2019–2026: analizy sprzedaży, raporty i dashboardy dla zarządu.\nUmiejętności: SQL, Excel, podstawy Pythona.",
+    "exampleScore": 83,
+    "exampleSummary": "Mocne podstawy analityczne. Warto sprawdzić gotowość do prowadzenia produktu."
+  },
+  {
     "id": "employer-brightlabs",
     "role": "employer",
     "companyId": "10000000-0000-4000-8000-000000000001",

@@ -17,6 +17,7 @@ import {
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import { ShortlistPage } from "./shortlist";
 function AppRoutes() {
   return (
     <Routes>
@@ -106,6 +107,14 @@ function AppRoutes() {
           element={
             <RequireRole role="employer">
               <EmployerJobEditor />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/oferty/:id/wybor"
+          element={
+            <RequireRole role="employer">
+              <ShortlistPage />
             </RequireRole>
           }
         />

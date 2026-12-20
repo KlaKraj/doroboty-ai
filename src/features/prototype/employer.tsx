@@ -12,7 +12,7 @@ import {
   seniorityLabels,
   contractLabels,
 } from "@/features/jobs/presentation";
-import { currentPerson, jobSchema } from "./model";
+import { currentPerson, jobSchema, MAX_REQUIREMENTS } from "./model";
 import { usePrototype } from "./store";
 import { Field } from "./workspace";
 import { Empty, NotFound, PageTitle } from "./shell";
@@ -49,12 +49,24 @@ export function EmployerJobs() {
                     {job.publicationStatus === "published" ? "Opublikowana" : "Szkic"}
                   </p>
                 </div>
-                <Link
-                  to={`/oferty/${job.slug}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                >
-                  Zobacz ofertę
-                </Link>
+                <div className="flex flex-wrap items-start gap-3">
+                  {state.applications.some(
+                    (x) => x.jobId === job.id && ["submitted", "reviewed"].includes(x.stage),
+                  ) && (
+                    <Link
+                      to={`/app/oferty/${job.id}/wybor`}
+                      className={buttonVariants({ size: "sm" })}
+                    >
+                      Wybierz osoby do rozmowy
+                    </Link>
+                  )}
+                  <Link
+                    to={`/oferty/${job.slug}`}
+                    className={buttonVariants({ variant: "outline", size: "sm" })}
+                  >
+                    Zobacz ofertę
+                  </Link>
+                </div>
               </div>
             </article>
           ))
@@ -76,6 +88,7 @@ export function EmployerJobEditor() {
   const [description, setDescription] = useState(existing?.description ?? "");
   const [source, setSource] = useState(existing?.sourceBrief ?? "");
   const [generated, setGenerated] = useState(existing?.generatedDescription ?? "");
+  const [requirements, setRequirements] = useState(existing?.requirements?.join("\n") ?? "");
   const [approved, setApproved] = useState(false);
   const [error, setError] = useState("");
   if (id !== "nowa" && !existing) return <NotFound />;
@@ -88,6 +101,14 @@ export function EmployerJobEditor() {
     }
     const data = new FormData(e.currentTarget);
     const newId = existing?.id ?? crypto.randomUUID();
+    const requirementList = requirements
+      .split("\n")
+      .map((x) => x.trim())
+      .filter(Boolean);
+    if (requirementList.length > MAX_REQUIREMENTS) {
+      setError(`Wpisz najwyżej ${MAX_REQUIREMENTS} wymagań, po jednym w wierszu.`);
+      return;
+    }
     const parsed = jobSchema.safeParse({
       id: newId,
       slug: existing?.slug ?? `oferta-${newId}`,
@@ -97,6 +118,7 @@ export function EmployerJobEditor() {
       description,
       sourceBrief: source,
       generatedDescription: generated,
+      requirements: requirementList.length ? requirementList : undefined,
       category: data.get("category"),
       function: data.get("function"),
       remoteStatus: data.get("remoteStatus"),
@@ -216,6 +238,20 @@ export function EmployerJobEditor() {
               setDescription(e.target.value);
               setApproved(false);
             }}
+          />
+        </Field>
+        <Field
+          label={`Wymagania do sprawdzenia w aplikacjach (po jednym w wierszu, najwyżej ${MAX_REQUIREMENTS})`}
+        >
+          <Textarea
+            rows={4}
+            maxLength={1200}
+            value={requirements}
+            onChange={(e) => {
+              setRequirements(e.target.value);
+              setApproved(false);
+            }}
+            placeholder={"Np. Badania z użytkownikami\nWdrożenie automatyzacji"}
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">

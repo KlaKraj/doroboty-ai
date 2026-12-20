@@ -33,7 +33,40 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications).toHaveLength(5);
+  });
+  it("invites a shortlist atomically and keeps history valid", () => {
+    const s = as(initialState(), "employer-brightlabs");
+    const ids = ["application-kamil", "application-example"];
+    const later = "2026-11-20T10:00:00.000Z";
+    const next = transition(s, { type: "invite", applicationIds: ids, note: "Shortlist" }, later);
+    for (const id of ids) {
+      const app = next.applications.find((x) => x.id === id)!;
+      expect(app.stage).toBe("interview_invited");
+      expect(app.events.map((x) => x.stage)).toEqual([
+        "submitted",
+        "reviewed",
+        "interview_invited",
+      ]);
+    }
+    expect(next.applications.filter((x) => x.stage === "submitted")).toHaveLength(3);
+    expect(() =>
+      transition(next, { type: "invite", applicationIds: ["application-kamil"], note: "" }, later),
+    ).toThrow("nie można");
+    expect(() =>
+      transition(
+        as(initialState(), "employer-northstar"),
+        { type: "invite", applicationIds: ["application-julia"], note: "" },
+        time,
+      ),
+    ).toThrow("nie można");
+    expect(() =>
+      transition(s, {
+        type: "invite",
+        applicationIds: ["application-julia", "application-julia"],
+        note: "",
+      }),
+    ).toThrow("różnych");
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();

@@ -11,6 +11,9 @@ const id = z
 const shortText = z.string().trim().min(1).max(200);
 const text = z.string().trim().max(12000);
 export const MIN_APPLICATION_ANSWER_LENGTH = 20;
+export const MAX_REQUIREMENTS = 5;
+export const SHORTLIST_SIZE = 2;
+export const shortlistStages = ["submitted", "reviewed"] as const;
 const companySchema = z.object({
   id,
   slug: id,
@@ -53,6 +56,7 @@ export const jobSchema = z
     verificationStatus: z.enum(["unverified", "editorial", "employer_verified"]),
     sourceBrief: text.optional(),
     generatedDescription: text.optional(),
+    requirements: z.array(shortText).max(MAX_REQUIREMENTS).optional(),
   })
   .refine(
     (job) =>
@@ -211,9 +215,54 @@ export type Action =
       consent: boolean;
     }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
+  | { type: "invite"; applicationIds: string[]; note: string }
   | { type: "withdraw"; applicationId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
   | { type: "company"; name: string; description: string };
+
+// Prepared synthetic scenario for the employer shortlist path (AIPH3 I3 prototype).
+export const SCENARIO_REQUIREMENTS = [
+  "Badania z użytkownikami",
+  "Wdrożenie automatyzacji",
+  "Wpływ na wyniki",
+] as const;
+const scenarioApplications = [
+  {
+    id: "application-example",
+    candidateId: "candidate-marek",
+    at: "2026-11-02T09:00:00.000Z",
+    answer:
+      "Pracowałem nad automatyzacją obsługi zgłoszeń. Poprowadziłem badania z użytkownikami i wdrożenie, które skróciło czas odpowiedzi o 25%. Chętnie opowiem o decyzjach i ograniczeniach tego projektu.",
+  },
+  {
+    id: "application-julia",
+    candidateId: "candidate-julia",
+    at: "2026-11-03T10:15:00.000Z",
+    answer:
+      "Jestem Product Managerką z pasją do badań z użytkownikami i odpowiedzialnego wykorzystania AI. Swobodnie łączę perspektywę biznesową z technologiczną, a automatyzacja procesów to obszar, w którym czuję się najpewniej. Zależy mi na realnym wpływie na wyniki zespołów i klientów.",
+  },
+  {
+    id: "application-kamil",
+    candidateId: "candidate-kamil",
+    at: "2026-11-04T08:40:00.000Z",
+    answer:
+      "W 2025 roku przeprowadziłem badania z 14 użytkownikami sklepu internetowego i na ich podstawie uprościłem koszyk. Po zmianie konwersja w koszyku wzrosła o 9%, co przełożyło się na wynik kwartału. Chcę teraz pracować bliżej procesów operacyjnych.",
+  },
+  {
+    id: "application-ewa",
+    candidateId: "candidate-ewa",
+    at: "2026-11-05T13:05:00.000Z",
+    answer:
+      "Wdrożyłam automatyzację odpowiedzi na reklamacje z użyciem modelu językowego; dziś obsługuje 40% zgłoszeń. Na co dzień współpracuję z zespołem obsługi klienta i inżynierami.",
+  },
+  {
+    id: "application-pawel",
+    candidateId: "candidate-pawel",
+    at: "2026-11-06T16:20:00.000Z",
+    answer:
+      "Od lat interesuję się AI i automatyzacją pracy biurowej. Chętnie poprowadzę badania z użytkownikami i nauczę się prowadzenia produktu od strony klienta.",
+  },
+] as const;
 
 export function initialState(): State {
   const state = stateSchema.parse({
@@ -225,25 +274,27 @@ export function initialState(): State {
     saved: [],
     drafts: [],
   });
-  const bob = state.people.find((x) => x.id === "candidate-marek")!;
   const job = state.jobs[0];
-  state.applications.push({
-    id: "application-example",
-    candidateId: bob.id,
-    jobId: job.id,
-    companyId: job.companyId,
-    jobTitle: job.title,
-    candidateName: bob.name,
-    cv: bob.cv,
-    answer:
-      "Pracowałem nad automatyzacją obsługi zgłoszeń. Poprowadziłem badania z użytkownikami i wdrożenie, które skróciło czas odpowiedzi o 25%. Chętnie opowiem o decyzjach i ograniczeniach tego projektu.",
-    sourceNotes: "",
-    generatedAnswer: "",
-    score: bob.exampleScore,
-    summary: bob.exampleSummary,
-    stage: "submitted",
-    events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
-  });
+  job.requirements = [...SCENARIO_REQUIREMENTS];
+  for (const seed of scenarioApplications) {
+    const person = state.people.find((x) => x.id === seed.candidateId)!;
+    state.applications.push({
+      id: seed.id,
+      candidateId: person.id,
+      jobId: job.id,
+      companyId: job.companyId,
+      jobTitle: job.title,
+      candidateName: person.name,
+      cv: person.cv,
+      answer: seed.answer,
+      sourceNotes: "",
+      generatedAnswer: "",
+      score: person.exampleScore,
+      summary: person.exampleSummary,
+      stage: "submitted",
+      events: [{ stage: "submitted", at: seed.at, note: "" }],
+    });
+  }
   return stateSchema.parse(state);
 }
 export function publishedJobs(state: State): JobWithCompany[] {
@@ -335,6 +386,27 @@ export function transition(
     }
     application.stage = stage;
     application.events.push({ stage, at: now, note: action.type === "stage" ? action.note : "" });
+  } else if (action.type === "invite") {
+    const p = employer();
+    const ids = new Set(action.applicationIds);
+    if (ids.size !== action.applicationIds.length || ids.size < 1 || ids.size > 5)
+      fail("Wybierz od 1 do 5 różnych osób.");
+    const chosen = s.applications.filter((x) => ids.has(x.id));
+    if (
+      chosen.length !== ids.size ||
+      new Set(chosen.map((x) => x.jobId)).size !== 1 ||
+      chosen.some(
+        (x) =>
+          x.companyId !== p.companyId || !(shortlistStages as readonly Stage[]).includes(x.stage),
+      )
+    )
+      fail("Tych osób nie można już zaprosić z tej listy.");
+    for (const application of chosen) {
+      if (application.stage === "submitted")
+        application.events.push({ stage: "reviewed", at: now, note: "" });
+      application.events.push({ stage: "interview_invited", at: now, note: action.note });
+      application.stage = "interview_invited";
+    }
   } else if (action.type === "publish") {
     const p = employer();
     const job = jobSchema.parse(action.job);
