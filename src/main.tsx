@@ -12,6 +12,9 @@ if (posthogToken) {
   posthog.init(posthogToken, {
     api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
     defaults: "2026-08-30",
+    // Routes live in the URL hash (HashRouter), so a pathname-only history check would miss every
+    // view change. Capture a pageview whenever the path or the hash changes.
+    capture_pageview: { path: true, hash: true },
     // Only lines sent through posthog.logger are exported; console output is not captured.
     logs: {
       serviceName: "doroboty-ai-web",

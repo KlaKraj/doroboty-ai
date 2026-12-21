@@ -5,3 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # PostHog project "Default project" (id 411761, EU cloud). The phc_ token is a public,
+  # write-only project key that ships in the browser bundle anyway; it is not a secret.
+  # Local builds and browser tests have no token, so they never send analytics.
+  VITE_PUBLIC_POSTHOG_PROJECT_TOKEN = "phc_zZEU3ekEsfUrLexGRoxsFEb89AkukABGjqdjWaLCyWhu"
+  VITE_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
