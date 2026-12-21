@@ -5,12 +5,12 @@ Audience: Klaudia and the AI Product Heroes course leads. Data is synthetic only
 ## Release a known version
 
 1. Before pushing, run `./scripts/verify` (or `npm run check`) locally; it must pass.
-2. Push the reviewed commit to the Netlify production branch (currently `feature/wybor-z-dowodami` of `KlaKraj/doroboty-ai`). Record its short SHA. Every push to that branch publishes automatically.
+2. Push the reviewed commit to the Netlify production branch (`feature/wybor-z-dowodami` of `KlaKraj/doroboty-ai`, project `doroboty-ai-6u7i`, URL `https://doroboty-ai-6u7i.netlify.app`). Record its short SHA. Pushes to other branches, including `main`, do not change production. If no new deploy for that SHA appears in the Netlify versions list within a few minutes, open the current production deploy and start a new deploy from its **⋯** menu.
 3. Build settings live in `netlify.toml`: `npm run build`, publish directory `dist`, `NODE_VERSION = "24"` (matches `.nvmrc`). They override the dashboard fields. No environment variables or secrets are needed.
 4. No redirects are needed: routes use `HashRouter` (`/#/...`) and Vite `base: "./"`, so every route is served by `index.html`.
-5. In Netlify → Deploys, open the newest production deploy and confirm its commit SHA matches step 2 and its state is Published.
+5. In the Netlify versions list, confirm the newest production deploy shows `<production branch>@<SHA from step 2>` and is Live.
 
-The production branch can be changed in Project configuration → Developer settings → Continuous deployment → Branches and deploy contexts (for example to `main` after merging).
+The production branch is set in Netlify: settings (sliders icon) → Manage → Versions and previews → Production branch → **Change** (for example to `main` after merging). Branch previews stay at **No other branches**.
 
 ## Smoke check right after publishing (about 3 minutes)
 
@@ -25,8 +25,8 @@ Rollback condition: any step fails on production but passed locally for the same
 
 ## Roll back
 
-1. Netlify → Deploys → open the last good production deploy → **Publish deploy**. This is instant and does not rebuild.
-2. Auto publishing stays on, so the next push would replace the restored version. To keep it while fixing, choose **Lock to stop auto publishing** on the Deploys list; after the fix, **Unlock to start auto publishing**.
+1. Netlify → versions list → open the last good production deploy → **Publish deploy** (labels from the Netlify docs; the new project view may name it differently). This is instant and does not rebuild.
+2. Auto publishing stays on, so the next push would replace the restored version. To keep it while fixing, choose **Lock to stop auto publishing**; after the fix, **Unlock to start auto publishing**.
 3. Alternatively push a revert commit to the production branch.
 
 A rollback cannot affect user data: there is no server-side data. Visitors keep their own browser state; a version with a different storage schema shows the existing "cannot read save" recovery screen instead of overwriting it.
@@ -35,7 +35,7 @@ A rollback cannot affect user data: there is no server-side data. Visitors keep 
 
 - Owner: Klaudia (repository and Netlify project owner). Contact: course channel.
 - First steps: reproduce on the production URL → check the Netlify deploy status and deploy log → if the last release caused it, roll back (above) → tell the course leads in the course channel what changed and when it is fixed.
-- Failed deploys: shown in the Netlify Deploys list and as a failed commit status on GitHub (added by default for GitHub-connected projects), which GitHub can email to the repository owner. Netlify email notifications require a paid plan and are not used.
+- Failed deploys: shown in the Netlify versions list with a red dot, "Deploy failed", **View deploy** (log) and **Retry** — verified on 2026-12-21 with a deliberately failing test branch. This project posts no commit statuses to GitHub and Netlify email notifications require a paid plan, so nobody is notified automatically: after every push, open the versions list and run the smoke check.
 - Errors: the app has no server logs; runtime problems appear in the browser console of the person reporting them. Storage problems are shown in the UI with an export option.
 
 ## Capacity and cost
