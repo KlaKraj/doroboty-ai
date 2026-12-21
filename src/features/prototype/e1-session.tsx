@@ -301,7 +301,11 @@ function E1Task({
           const locked = full && !pick;
           const mark = highlight[c.code];
           return (
-            <li key={c.code} className="record-sheet shortlist-card" data-selected={!!pick}>
+            <li
+              key={c.code}
+              className="record-sheet shortlist-card ph-no-capture"
+              data-selected={!!pick}
+            >
               <div className="shortlist-card-head">
                 <div className="shortlist-pick">
                   <span>

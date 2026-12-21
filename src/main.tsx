@@ -15,6 +15,10 @@ if (posthogToken) {
     // Routes live in the URL hash (HashRouter), so a pathname-only history check would miss every
     // view change. Capture a pageview whenever the path or the hash changes.
     capture_pageview: { path: true, hash: true },
+    // Session replay (enabled in the PostHog project settings) masks every typed value. Elements
+    // marked `ph-no-capture` (inputs, profiles, CVs, application records, candidate cards and name
+    // lists) are left out of autocapture and replaced by a placeholder in recordings.
+    session_recording: { maskAllInputs: true, blockClass: "ph-no-capture" },
     // Only lines sent through posthog.logger are exported; console output is not captured.
     logs: {
       serviceName: "doroboty-ai-web",

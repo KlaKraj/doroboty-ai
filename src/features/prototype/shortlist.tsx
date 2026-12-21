@@ -127,7 +127,7 @@ export function ShortlistPage() {
           <h2 ref={resultRef} tabIndex={-1}>
             Na rozmowę zaproszono {people(names.length)}
           </h2>
-          <ul className="shortlist-names">
+          <ul className="shortlist-names ph-no-capture">
             {names.map((a) => (
               <li key={a.id}>
                 <Link to={`/app/kandydaci/${a.id}`}>{a.candidateName}</Link>
@@ -147,7 +147,7 @@ export function ShortlistPage() {
                   Te osoby widzą w swoich aplikacjach status „{stageLabels.submitted}” albo „
                   {stageLabels.reviewed}”.
                 </p>
-                <ul className="shortlist-names">
+                <ul className="shortlist-names ph-no-capture">
                   {waiting.map((a) => (
                     <li key={a.id}>
                       <Link to={`/app/kandydaci/${a.id}`}>{a.candidateName}</Link>
@@ -209,7 +209,11 @@ export function ShortlistPage() {
               const checked = selected.includes(a.id);
               const locked = full && !checked;
               return (
-                <li key={a.id} className="record-sheet shortlist-card" data-selected={checked}>
+                <li
+                  key={a.id}
+                  className="record-sheet shortlist-card ph-no-capture"
+                  data-selected={checked}
+                >
                   <div className="shortlist-card-head">
                     <label className="shortlist-pick">
                       <Checkbox
@@ -243,7 +247,7 @@ export function ShortlistPage() {
           {decided.length > 0 && (
             <div className="shortlist-decided">
               <h2>Już z decyzją</h2>
-              <ul className="shortlist-names">
+              <ul className="shortlist-names ph-no-capture">
                 {decided.map((a) => (
                   <li key={a.id}>
                     <Link to={`/app/kandydaci/${a.id}`}>{a.candidateName}</Link>

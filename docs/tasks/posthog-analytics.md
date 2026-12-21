@@ -23,12 +23,21 @@ Out of scope: a consent banner, a reverse proxy, session replay, dashboards beyo
 
 Privacy: data in the app is synthetic; no free text is sent; IPs are anonymised by the project setting. There is no consent banner, which is acceptable for this course prototype but would be required for real users.
 
+## Autocapture, private areas and session replay
+
+Autocapture is on in code (posthog-js default, not disabled in `posthog.init`) and in the project (`autocapture_opt_out = false`). Klaudia asked to exclude places where people type or see private information and to turn on session replay:
+
+- `ph-no-capture` is added to the shared `Input` and `Textarea` primitives and to the roots of the profile preview, `CvAttachment`, `ApplicationRecord` (candidate and employer record with answers, notes and history), the employer/candidate application list cards, the shortlist and E1 candidate cards and the shortlist name lists. posthog-js ignores clicks and changes inside these elements, and session replay (`blockClass`) replaces them with a placeholder. Named events from SYS-03 still record the action without content.
+- Session replay is enabled in the project (`session_recording_opt_in = true`) with `maskAllInputs: true`.
+- Test button: "Zobacz oferty" on the home page, a public link with no personal data; a click gives `$autocapture` and the route change a `$pageview`.
+
 ## Acceptance criteria
 
 - The PR changes only analytics wiring, docs and the Netlify build environment; no UI change.
 - `npm run check` passes; local builds contain no PostHog token, so browser tests send nothing.
+- Typing in any form field or clicking inside a profile, CV or application card creates no `$autocapture` event; those areas appear blank in a recording.
 - After the production deploy, a visit to the production URL appears in PostHog Activity as `$pageview` (also after a hash-route change) and a click as `$autocapture`, in project 411761.
 
 ## Validation
 
-See the pull request description and the session report for the commands that ran and the production check.
+2026-12-21, Node 24.24.0, on the review branch with all fixes: `format:check`, `design-system:check`, `lint`, `typecheck`, `test` (38 unit tests), `verify:packet`, `build` passed. Browser journeys: 37 passed in the installed Microsoft Edge via a temporary uncommitted `channel: "msedge"` override (Playwright Chromium is not provisioned); the official Chromium project and `./scripts/verify` were not run. The local `dist` contains no `phc_` token. The production check (events in PostHog) is recorded in the session report after the deploy.

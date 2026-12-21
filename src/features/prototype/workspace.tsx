@@ -174,7 +174,7 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
         {preview ? person.name : "Twój profil"}
       </PageTitle>
       {preview ? (
-        <div className="prototype-panel space-y-4">
+        <div className="prototype-panel space-y-4 ph-no-capture">
           <h2>{person.headline}</h2>
           <p>{person.location}</p>
           <p>{person.bio}</p>
@@ -436,7 +436,7 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
       <div className="mt-6 space-y-4">
         {applications.length ? (
           applications.map((a) => (
-            <article className="prototype-panel" key={a.id}>
+            <article className="prototype-panel ph-no-capture" key={a.id}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <Link
